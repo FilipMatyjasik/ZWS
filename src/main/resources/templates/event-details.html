@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${event.title} + ' — ZWS01'">Szczegóły — ZWS01</title>
+  <link rel="stylesheet" th:href="@{/css/zws.css}">
+</head>
+<body>
+  <header class="topbar">
+    <a th:href="@{/}" class="btn btn-secondary">← Powrót do listy</a>
+    <span class="brand">ZWS01</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <span class="badge" th:text="${event.category}">KATEGORIA</span>
+      <h1 th:text="${event.title}">Tytuł wydarzenia</h1>
+      <p class="meta">
+        Miejsce: <strong th:text="${event.location}">Sala</strong> •
+        Organizator: <strong th:text="${event.organizerName}">Samorząd</strong>
+      </p>
+      <p th:text="${event.description}">Opis wydarzenia (escapowany automatycznie przez Thymeleaf th:text — ochrona XSS NF04).</p>
+      <p class="meta">
+        Zajęte tokeny: <strong th:text="${occupiedTokens}">0</strong>
+        <span th:if="${event.capacity != null}" th:text="' / ' + ${event.capacity}"> / 20</span>
+      </p>
+    </section>
+
+    <div class="banner-info">
+      <strong>Pseudonimizowany zapis (RODO):</strong> żadna rola w systemie (w tym organizator i administrator) nie widzi imiennej listy zapisanych — wyłącznie liczbę zajętych tokenów.
+    </div>
+
+    <a th:href="@{/login}" class="btn btn-primary">Zaloguj się przez PJATK, aby zapisać się</a>
+  </main>
+</body>
+</html>

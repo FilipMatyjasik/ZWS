@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZWS01 — Wydarzenia studenckie PJATK</title>
+  <link rel="stylesheet" th:href="@{/css/zws.css}">
+</head>
+<body>
+  <header class="topbar">
+    <a th:href="@{/}" class="brand">ZWS • PJATK</a>
+    <a th:href="@{/login}" class="btn btn-secondary">Zaloguj się (SSO)</a>
+  </header>
+
+  <main class="container">
+    <h1>Nadchodzące wydarzenia PJATK</h1>
+    <p class="meta">Przeglądanie wydarzeń jest dostępne bez logowania (F02). Zapisy są pseudonimizowane (RODO).</p>
+
+    <div th:if="${!ssoAvailable}" class="banner-error">
+      System logowania PJATK jest chwilowo niedostępny — lista wydarzeń nadal działa w trybie podglądu.
+    </div>
+
+    <article class="card" th:each="item : ${events}">
+      <span class="badge" th:text="${item.event.category}">KATEGORIA</span>
+      <h2 th:text="${item.event.title}">Tytuł wydarzenia</h2>
+      <p class="meta" th:text="${item.event.location}">Miejsce</p>
+      <p class="meta">
+        Zajęte tokeny: <strong th:text="${item.occupiedTokens}">0</strong>
+        <span th:if="${item.event.capacity != null}" th:text="' / ' + ${item.event.capacity}"> / 20</span>
+        <span th:if="${item.event.capacity == null}"> (bez limitu)</span>
+      </p>
+      <a class="btn btn-primary" th:href="@{/events/{id}(id=${item.event.id})}">Szczegóły wydarzenia</a>
+    </article>
+  </main>
+</body>
+</html>

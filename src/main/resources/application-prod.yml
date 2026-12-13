@@ -1,0 +1,20 @@
+# Profil produkcyjny (VPS Linux + MySQL — konfiguracja docelowa: Michał Kamiński Z02/Z04)
+# Wszystkie sekrety podawane WYŁĄCZNIE przez zmienne środowiskowe (nigdy w repozytorium).
+spring:
+  datasource:
+    url: ${ZWS_DB_URL}
+    username: ${ZWS_DB_USER}
+    password: ${ZWS_DB_PASS}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  thymeleaf:
+    cache: true
+
+server:
+  forward-headers-strategy: native

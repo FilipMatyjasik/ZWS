@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logowanie PJATK (SSO) — ZWS01</title>
+  <link rel="stylesheet" th:href="@{/css/zws.css}">
+</head>
+<body>
+  <header class="topbar">
+    <a th:href="@{/}" class="btn btn-secondary">← Lista wydarzeń</a>
+    <span class="brand">Logowanie SSO</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <span class="badge">KONTRAKT I01 • SSO PJATK</span>
+      <h1>Zaloguj się kontem PJATK</h1>
+      <p class="meta">
+        ZWS01 nie przechowuje żadnych haseł użytkowników. Uwierzytelnianie odbywa się po stronie dostawcy PJATK
+        (lub lokalnego symulatora HTTP w środowisku testowym — zadanie Z03).
+      </p>
+      <div th:if="${!ssoAvailable}" class="banner-error">
+        System logowania PJATK jest niedostępny. Wróć do przeglądania wydarzeń bez logowania.
+      </div>
+      <a th:href="@{/}" class="btn btn-secondary">Przeglądaj wydarzenia bez logowania</a>
+    </section>
+  </main>
+</body>
+</html>
